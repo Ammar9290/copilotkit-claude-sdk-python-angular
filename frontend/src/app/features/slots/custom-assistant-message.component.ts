@@ -1,0 +1,27 @@
+/**
+ * Slots (Subcomponents), "Replace an assistant message", verbatim.
+ * https://docs.copilotkit.ai/angular/claude-sdk-python/custom-look-and-feel/slots#replace-an-assistant-message
+ *
+ * Doc file: src/app/custom-assistant-message.component.ts. Unchanged.
+ */
+import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+
+type AssistantMessage = {
+  id: string;
+  role: "assistant";
+  content?: string;
+};
+
+@Component({
+  selector: "app-custom-assistant-message",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <article class="answer">
+      <span class="answer__label">Assistant</span>
+      <p>{{ message().content }}</p>
+    </article>
+  `,
+})
+export class CustomAssistantMessageComponent {
+  readonly message = input.required<AssistantMessage>();
+}
