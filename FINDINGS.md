@@ -30,6 +30,14 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/c
 - **Doc:** `mcpClients` configured with top-level `await` and `@ai-sdk/mcp` transports; the SSE URL is a placeholder.
 - **Error:** top-level await is rejected under the runtime's CommonJS build, and the `@ai-sdk/mcp` 2.x client type does not match what `BuiltInAgent` expects; the placeholder SSE server fails to connect and is skipped.
 
+### [Frontend Tools](https://docs.copilotkit.ai/angular/claude-sdk-python/frontend-tools)
+**#6 The page's frontend-tool UI never appears (the expected element times out).**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
+### [Tool Call Rendering](https://docs.copilotkit.ai/angular/claude-sdk-python/generative-ui/tool-rendering)
+**#7 The server tool (`registerRenderToolCall`) never shows a completed weather card.**
+- **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
+
 ## Minor notes
 
 - Prebuilt Components: the popup and sidebar launchers both sit at the same fixed corner (z-index 1202); the sidebar's launcher covers the popup's, so "click the popup launcher" can't be done with the mouse.
