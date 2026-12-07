@@ -1,6 +1,6 @@
 {
  "root": "angular/claude-sdk-python",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/angular/claude-sdk-python",
@@ -63,16 +63,6 @@
    "group": "Basics > Custom Look and Feel"
   },
   {
-   "url": "/angular/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
-   "name": "Threads Drawer",
-   "group": "Basics > Threads"
-  },
-  {
-   "url": "/angular/claude-sdk-python/headless-threads",
-   "name": "Headless Threads",
-   "group": "Basics > Threads"
-  },
-  {
    "url": "/angular/claude-sdk-python/custom-look-and-feel/css",
    "name": "CSS Customization",
    "group": "Basics > Custom Look and Feel"
@@ -86,6 +76,26 @@
    "url": "/angular/claude-sdk-python/custom-look-and-feel/headless-ui",
    "name": "Headless UI",
    "group": "Basics > Custom Look and Feel"
+  },
+  {
+   "url": "/angular/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+   "name": "Threads Drawer",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/angular/claude-sdk-python/headless-threads",
+   "name": "Headless Threads",
+   "group": "Basics > Threads"
+  },
+  {
+   "url": "/angular/claude-sdk-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/angular/claude-sdk-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
   },
   {
    "url": "/angular/claude-sdk-python/shared-state",
@@ -111,16 +121,6 @@
    "url": "/angular/claude-sdk-python/human-in-the-loop/headless",
    "name": "Headless Interrupts",
    "group": "Interactivity > Human-in-the-loop"
-  },
-  {
-   "url": "/angular/claude-sdk-python/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/angular/claude-sdk-python/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
   },
   {
    "url": "/angular/claude-sdk-python/backend/copilot-runtime",
