@@ -22,6 +22,9 @@ const TARGETS = [
   // The Python agent. Keyed `../backend/<file>`, relative to frontend/ like
   // every other entry.
   '../backend',
+  // ADDED: the isolated app for "Components and surfaces" (Angular tab), keyed `../frontend-genui/<file>`.
+  '../frontend-genui/server.ts',
+  '../frontend-genui/src',
 ];
 
 const EXTENSIONS = ['.ts', '.html', '.css', '.py'];

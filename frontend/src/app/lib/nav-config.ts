@@ -183,6 +183,18 @@ export const NAV: NavGroup[] = [
         status: 'partial',
         statusNote: 'The server-tool tab passes the doc\'s Paris check. The browser-tool tab\'s handler fetches /api/weather, an endpoint the doc never defines and this app doesn\'t serve, so its result is not weather data.',
       },
+      {
+        // ADDED: 2026-12-08, owner's request. The page is in the React sidebar
+        // (https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components) and carries an
+        // Angular tab; built from that tab as its own app (frontend-genui/, ng serve 4371, runtime 8573).
+        path: '/generative-ui-components',
+        hasDemo: true,
+        title: 'Components and surfaces',
+        docPath: '/claude-sdk-python/generative-ui/components',
+        summary: 'The Angular tab of "Try it": the doc\'s BuiltInAgent + TanStack AI server.ts, provideGenerativeUI({ ui: standardUI }) in the root providers and a plain <copilot-chat />, in its own app.',
+        status: 'broken',
+        statusNote: 'server.ts does not start in an Angular CLI app (ERR_PACKAGE_PATH_NOT_EXPORTED: @tanstack/ai is ESM-only), so the chat cannot connect; run as ESM, every run fails with "chat() needs a threadId" (FINDINGS.md #8).',
+      },
     ],
   },
   {

@@ -1,0 +1,36 @@
+{
+  "name": "frontend-genui",
+  "version": "0.0.0",
+  "private": true,
+  "//": "ADDED: own Angular app for the React-sidebar page 'Components and surfaces' (Angular tab). The doc says provideGenerativeUI must be in the ROOT providers, so it is isolated here instead of changing the main frontend's root for every other page. Base deps = Angular scaffold; the rest come from the doc's install lines (Step 1 + the optional charts/maps/icons line).",
+  "scripts": {
+    "start": "ng serve --port 4371",
+    "runtime": "tsx server.ts"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.2",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/router": "^22.3.2",
+    "@copilotkit/angular": "^0.7.0",
+    "@copilotkit/runtime": "^1.91.0",
+    "@tanstack/ai": "^1.11.0",
+    "@tanstack/ai-openai": "^1.2.1",
+    "chart.js": "^4.6.3",
+    "lucide": "^1.89.0",
+    "maplibre-gl": "^5.24.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2"
+  }
+}

@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/claude-sdk-python (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/core` 1.90.2), `@ag-ui/client` 1.0.5 (pinned by the package.json overrides), `@angular/core` 22.3.0 · Python `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152, model `claude-sonnet-4-6` (Built-in Agent snippets: `openai:gpt-6-luna`) · Node 24.19.0, npm 11, Python 3.13.15 (uv) · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/core` 1.91.0), `@ag-ui/client` 1.0.5 (pinned by the package.json overrides), `@angular/core` 22.3.2 · Python `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152, model `claude-sonnet-4-6` (Built-in Agent snippets: `openai:gpt-6-luna`) · Node 24.19.0, npm 11, Python 3.13.15 (uv) · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
@@ -38,8 +38,15 @@ Stack: `@copilotkit/angular` 0.6.0, `@copilotkit/runtime` 1.90.2 (`@copilotkit/c
 **#7 The server tool (`registerRenderToolCall`) never shows a completed weather card.**
 - **Result:** CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit); previously ✅ (new break, confirmed by two probe runs).
 
+### [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components) (React sidebar page, Angular tab)
+**#8 The page's runtime never answers: `server.ts` does not start in an Angular app, and its agent fails every run.**
+- **Doc:** Step 1 `npm install @copilotkit/angular @angular/cdk @copilotkit/runtime @tanstack/ai @tanstack/ai-openai` + `npm install -D tsx`; Step 2 `server.ts` (BuiltInAgent `type: "tanstack"`, `factory: ({ input, abortController }) => chat({ adapter: openaiText("gpt-6-luna"), messages, systemPrompts, tools, abortController })`), started with `npx tsx server.ts`; Step 3 `provideGenerativeUI({ ui: standardUI })` + `<copilot-chat />`.
+- **Error:** in an Angular CLI app (no `"type": "module"`), `npx tsx server.ts` exits at once: `Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in node_modules/@tanstack/ai/package.json` (`@tanstack/ai` 1.11.0 exports only `import`). The chat then gets `ERR_CONNECTION_REFUSED` on every send and nothing renders (probe 2/2, 2026-12-08).
+- **Confirmed by harness:** the same file run as ESM (a temporary `.mts` copy) starts, but every run ends in `RUN_ERROR` "chat() needs a threadId. Pass a non-empty string, for example the id of the conversation." The factory never passes `threadId` to `chat()`.
+
 ## Minor notes
 
+- [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components) (#8): the optional `npm install chart.js maplibre-gl lucide` installs lucide 1.x, but `@copilotkit/angular` 0.7.0 wants the peer `lucide@^0.525.0`; every later `npm install` / `npm ci` stops on ERESOLVE (harness: `frontend-genui/.npmrc` legacy-peer-deps).
 - Prebuilt Components: the popup and sidebar launchers both sit at the same fixed corner (z-index 1202); the sidebar's launcher covers the popup's, so "click the popup launcher" can't be done with the mouse.
 - Custom Look and Feel: the doc shows no host element; `.copilotKitUserMessage` styles the full-width row, not the bubble.
 - Slots: `assistantMessageClass="support-answer"` has no visible effect (reaches the custom component as an undeclared `inputClass`).

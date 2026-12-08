@@ -405,6 +405,28 @@ const PAGE_DEFS: PageDefinition[] = [
     prompt: 'Write a short paragraph about ocean tides.',
     waitAfterPromptMs: 3000,
   },
+  // ADDED 2026-12-08 (owner's request): React-sidebar page whose Angular tab is built in its own
+  // app (frontend-genui/, ng serve 4371, runtime 8573); the demo route forwards there. Last, so the
+  // clip numbers of the pages above stay. The doc opens on the Angular tab (docs site's persisted tab).
+  {
+    id: 'generative-ui-components',
+    name: 'Generative UI - Components and surfaces',
+    videoName: 'ComponentsAndSurfaces',
+    // HARNESS: the page lives in the React sidebar, outside docBaseUrl, so it gives a full URL.
+    docPath: 'https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components',
+    route: 'generative-ui-components',
+    ...ide(
+      whole('frontend-genui/server.ts'),
+      whole('frontend-genui/src/app/app.config.ts'),
+      whole('frontend-genui/src/styles.css'),
+      whole('frontend-genui/src/app/app.ts'),
+      whole('frontend-genui/package.json'),
+    ),
+    docStorage: { frontend_framework: 'angular' },
+    expectUi: [{ name: 'table', selector: 'table' }],
+    prompt: 'Compare the Starter, Team, and Enterprise plans in a table',
+    waitAfterPromptMs: 4000,
+  },
   // Backend section: out of scope (QA-RULES §9), excluded in assignment.json.
 ];
 
