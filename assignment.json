@@ -374,17 +374,14 @@
       "child": true,
       "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/from-a2ui",
       "reachable": "sidebar",
-      "status": "❌",
-      "findings": [
-        9
-      ],
+      "status": "✅",
+      "findings": [],
       "notes": [
         "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/from-a2ui (React sidebar) carries Angular tab code; built from that tab.",
-        "Issue: both Angular catalogs use z, Airport and Arrow, never imported or defined on the page: as printed ng serve stops with TS2304; past the compiler the app throws \"ReferenceError: Airport is not defined\" and no chat loads (local probe 2/2 fail, 2026-12-08). FINDINGS.md #9."
+        "2026-12-08: owner decision: migration page, the reader's own renderers; ✅ with minor note. Local probe 2/2 pass (z import + Airport/Arrow stand-ins ADDED, renderers.ts)."
       ],
       "probed": true,
-      "links": [],
-      "clip": null
+      "links": []
     },
     {
       "id": "shared-state",

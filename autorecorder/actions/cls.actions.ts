@@ -316,4 +316,4 @@ export const runGenuiStateAndActionsAction = stepsHandler('State and actions', [
 export const runGenuiThemingAction = surfaceStep('Theming', 'copilot-chat .a2ui-surface button:has-text("Accept")', 'no themed Accept button rendered');
 export const runGenuiTransportsAction = surfaceStep('Transports', 'copilot-chat .a2ui-surface table', 'no standard-catalog table rendered');
 export const runGenuiMarkdownModeAction = surfaceStep('Markdown mode', 'copilot-chat input[type="range"]', 'no slider rendered from an a2ui fence');
-export const runGenuiFromA2uiAction = surfaceStep('Adopt from A2UI', 'copilot-chat .a2ui-surface', 'no surface rendered from the converted catalog');
+export const runGenuiFromA2uiAction = surfaceStep('Adopt from A2UI', 'copilot-chat [data-testid="airport"]', 'no Airport rendered from the converted catalog');

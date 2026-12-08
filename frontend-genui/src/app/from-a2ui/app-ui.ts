@@ -1,6 +1,8 @@
-// "Convert a custom catalog" (Angular tab), "After", verbatim. `z`, `Airport` and `Arrow` are never
-// imported or defined on the page (FINDINGS.md). The `@ts-expect-error` lines are HARNESS only: they
-// keep `ng serve` compiling the other routes of this app; at runtime this route still throws.
+// "Convert a custom catalog" (Angular tab), "After", verbatim apart from the ADDED imports. The page
+// uses `z`, `Airport` and `Arrow` without importing or defining them: Airport and Arrow are the reader's
+// existing renderers ("Your renderers stay as they are"), so they are harness stand-ins (renderers.ts).
+import { z } from "zod"; // ADDED: not imported on the page
+import { Airport, Arrow } from "./renderers"; // ADDED: stand-ins for the reader's existing renderers
 import {
   createGenerativeUI,
   standardUI,
@@ -11,13 +13,10 @@ export const appUI = createGenerativeUI({
   extends: [standardUI],
   components: {
     Airport: {
-      // @ts-expect-error HARNESS: TS2304 Cannot find name 'Airport' (doc defect)
       component: Airport,
       description: "An airport by IATA code, with its city under it.",
-      // @ts-expect-error HARNESS: TS2304 Cannot find name 'z' (doc defect)
       props: z.object({ code: z.string(), city: z.string() }),
     },
-    // @ts-expect-error HARNESS: TS2304 Cannot find name 'Arrow' (doc defect)
     Arrow: { component: Arrow, description: "An arrow between two airports." },
   },
 });

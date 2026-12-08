@@ -548,9 +548,10 @@ const PAGE_DEFS: PageDefinition[] = [
     ...ide(
       whole('frontend-genui/src/app/from-a2ui/app-ui.ts'),
       whole('frontend-genui/src/app/from-a2ui/app.config.ts'),
+      whole('frontend-genui/src/app/from-a2ui/renderers.ts'),
     ),
     docStorage: { frontend_framework: 'angular' },
-    expectUi: [{ name: 'airport code', selector: 'copilot-chat', text: 'SFO' }],
+    expectUi: [{ name: 'airport', selector: 'copilot-chat [data-testid="airport"]' }],
     prompt: 'Show the route from SFO to JFK with the airports and an arrow.',
     waitAfterPromptMs: 4000,
   },
