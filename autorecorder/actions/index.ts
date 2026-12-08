@@ -54,6 +54,15 @@ export const ACTION_MAP: Record<string, PageActionHandler> = {
   'pausing-for-input': ng.runPausingForInputAction,
   'headless-interrupts': ng.runHeadlessInterruptsAction,
   'model-selection': ng.runModelSelectionAction,
+  // Components and surfaces sub-pages (added 2026-12-08): wait for the surface, not reply text.
+  'generative-ui-components-surfaces': ng.runGenuiSurfacesAction,
+  'generative-ui-components-catalogs': ng.runGenuiCatalogsAction,
+  'generative-ui-components-standard-catalog': ng.runGenuiStandardCatalogAction,
+  'generative-ui-components-state-and-actions': ng.runGenuiStateAndActionsAction,
+  'generative-ui-components-theming': ng.runGenuiThemingAction,
+  'generative-ui-components-transports': ng.runGenuiTransportsAction,
+  'generative-ui-components-markdown-mode': ng.runGenuiMarkdownModeAction,
+  'generative-ui-components-from-a2ui': ng.runGenuiFromA2uiAction,
 };
 
 export async function executePageAction(

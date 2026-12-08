@@ -24,6 +24,7 @@ import * as builtInAgent from './runtime/agents/built-in-agent';
 import * as chat from './runtime/agents/chat';
 import * as interactivity from './runtime/agents/interactivity';
 import * as threadsGenui from './runtime/agents/threads-genui';
+import * as genuiComponents from './runtime/agents/generative-ui-components'; // ADDED
 
 const sections = [chat, threadsGenui, interactivity, builtInAgent, backend];
 
@@ -42,12 +43,23 @@ const runtime = new CopilotRuntime({
 
 const port = Number(process.env['PORT'] ?? 8200);
 
-createServer(
-  createCopilotNodeListener({
-    runtime,
-    basePath: '/api/copilotkit',
-    cors: true,
-  }),
+const mainListener = createCopilotNodeListener({
+  runtime,
+  basePath: '/api/copilotkit',
+  cors: true,
+});
+// ADDED: the Components and surfaces sub-pages' own endpoint on the same port
+// (see runtime/agents/generative-ui-components.ts).
+const componentsListener = createCopilotNodeListener({
+  runtime: genuiComponents.componentsRuntime,
+  basePath: genuiComponents.COMPONENTS_BASE_PATH,
+  cors: true,
+});
+
+createServer((req, res) =>
+  (req.url ?? '').startsWith(genuiComponents.COMPONENTS_BASE_PATH)
+    ? componentsListener(req, res)
+    : mainListener(req, res),
 ).listen(port, () => {
   console.log(`Copilot Runtime listening at http://localhost:${port}/api/copilotkit`);
   console.log(`Claude Agent SDK Python agent: ${agentUrl}`);

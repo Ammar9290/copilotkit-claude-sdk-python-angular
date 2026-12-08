@@ -44,9 +44,16 @@ Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/c
 - **Error:** in an Angular CLI app (no `"type": "module"`), `npx tsx server.ts` exits at once: `Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: No "exports" main defined in node_modules/@tanstack/ai/package.json` (`@tanstack/ai` 1.11.0 exports only `import`). The chat then gets `ERR_CONNECTION_REFUSED` on every send and nothing renders (probe 2/2, 2026-12-08).
 - **Confirmed by harness:** the same file run as ESM (a temporary `.mts` copy) starts, but every run ends in `RUN_ERROR` "chat() needs a threadId. Pass a non-empty string, for example the id of the conversation." The factory never passes `threadId` to `chat()`.
 
+### [Adopt from A2UI](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/from-a2ui) (React sidebar page, Angular tab)
+**#9 Neither Angular catalog of "Convert a custom catalog" can load: `z`, `Airport` and `Arrow` are never imported or defined.**
+- **Doc:** Angular tab, "Before": `const definitions = { Airport: { props: z.object({ code: DynamicStringSchema, city: DynamicStringSchema }) }, Arrow: { props: z.object({}) } }; const renderers = { Airport, Arrow };` and "After": `createGenerativeUI({ id: "acme/flights@1", extends: [standardUI], components: { Airport: { component: Airport, ..., props: z.object({ code: z.string(), city: z.string() }) }, Arrow: { component: Arrow, ... } } })`.
+- **Error:** `ng serve` stops with `TS2304: Cannot find name 'Airport'` / `'z'` / `'Arrow'`. Past the compiler (harness `@ts-expect-error` lines in `frontend-genui/src/app/from-a2ui/app-ui.ts`, so only this route breaks), the app does not boot: `ReferenceError: Airport is not defined`, no chat (local probe 2/2 fail, 2026-12-08).
+
 ## Minor notes
 
 - [Components and surfaces](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components) (#8): the optional `npm install chart.js maplibre-gl lucide` installs lucide 1.x, but `@copilotkit/angular` 0.7.0 wants the peer `lucide@^0.525.0`; every later `npm install` / `npm ci` stops on ERESOLVE (harness: `frontend-genui/.npmrc` legacy-peer-deps).
+- [Surfaces](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/surfaces) (Angular tab): `FeaturedProducts` imports `ProductRow` (`./product-row.component`) and uses `Product`, and the error config names `MyFallback`; none is shown (ADDED in `frontend-genui/src/app/surfaces/`). The catalog's "copy every value from a product of a tool result" names no tool or data.
+- [State and actions](https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/state-and-actions) (Angular tab): `CartStore` (`./cart.store`) is injected and never shown (ADDED: `items()` + `addItem()`).
 - Prebuilt Components: the popup and sidebar launchers both sit at the same fixed corner (z-index 1202); the sidebar's launcher covers the popup's, so "click the popup launcher" can't be done with the mouse.
 - Custom Look and Feel: the doc shows no host element; `.copilotKitUserMessage` styles the full-width row, not the bubble.
 - Slots: `assistantMessageClass="support-answer"` has no visible effect (reaches the custom component as an undeclared `inputClass`).

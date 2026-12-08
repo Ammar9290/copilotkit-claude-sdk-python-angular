@@ -351,6 +351,102 @@
       "status": "ok",
       "age": 0,
       "date": "Tue, 08 Dec 2026 07:30:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/surfaces": {
+      "file": "claude-sdk-python__generative-ui__components__surfaces.md",
+      "sha256": "3490dcf271673bb98de311eee58b932b895980203d3c7e15951a316d22c6e07e",
+      "bytes": 21460,
+      "lines": 426,
+      "routes": [
+        "/generative-ui-components-surfaces"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/catalogs": {
+      "file": "claude-sdk-python__generative-ui__components__catalogs.md",
+      "sha256": "ebe02552fbe8686e039111dc60a341e36d2f10a4682c94868e516f1604d83acd",
+      "bytes": 26279,
+      "lines": 564,
+      "routes": [
+        "/generative-ui-components-catalogs"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/standard-catalog": {
+      "file": "claude-sdk-python__generative-ui__components__standard-catalog.md",
+      "sha256": "42f0569f778fec5870cc0ddc1b267e46a9ef691a0dd5b5ae7f436d9ec8e082b4",
+      "bytes": 16577,
+      "lines": 234,
+      "routes": [
+        "/generative-ui-components-standard-catalog"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/state-and-actions": {
+      "file": "claude-sdk-python__generative-ui__components__state-and-actions.md",
+      "sha256": "7a7838d6b6cdd2e278a9c8947f9021ec161ffa039e8474c9a9294497a3d4fbbc",
+      "bytes": 22631,
+      "lines": 565,
+      "routes": [
+        "/generative-ui-components-state-and-actions"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/theming": {
+      "file": "claude-sdk-python__generative-ui__components__theming.md",
+      "sha256": "bf806cd75bfb30551264d6f541172de7e6dd295ac95b40a183a335c769ade602",
+      "bytes": 6896,
+      "lines": 202,
+      "routes": [
+        "/generative-ui-components-theming"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/transports": {
+      "file": "claude-sdk-python__generative-ui__components__transports.md",
+      "sha256": "31ce49997f524817ba97704a20225866c8f79b130262e1dc009b7e8688c98ab7",
+      "bytes": 5372,
+      "lines": 140,
+      "routes": [
+        "/generative-ui-components-transports"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/markdown-mode": {
+      "file": "claude-sdk-python__generative-ui__components__markdown-mode.md",
+      "sha256": "6400563d52469c974a062ef8be5999b5fe98015447cb8e04345df186896e29aa",
+      "bytes": 8901,
+      "lines": 187,
+      "routes": [
+        "/generative-ui-components-markdown-mode"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
+    },
+    "/claude-sdk-python/generative-ui/components/from-a2ui": {
+      "file": "claude-sdk-python__generative-ui__components__from-a2ui.md",
+      "sha256": "6a79877d94234b2fe9e8537532caf6c4f17997e1dc4e95b7ee850fe15442da95",
+      "bytes": 16723,
+      "lines": 277,
+      "routes": [
+        "/generative-ui-components-from-a2ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Tue, 08 Dec 2026 20:00:00 GMT"
     }
   },
   "sitemap": {

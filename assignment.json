@@ -248,6 +248,145 @@
       "clip": null
     },
     {
+      "id": "generative-ui-components-surfaces",
+      "label": "Components and surfaces · Surfaces",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/surfaces",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/surfaces (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 4/4 pass (2026-12-08): ProductGrid/ProductCards render in the featured target, on this repo's runtime (/api/copilotkit-components, :8570) and Claude agent gen-ui-surfaces."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-catalogs",
+      "label": "Components and surfaces · Catalogs",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/catalogs",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/catalogs (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), in frontend-genui/ (:4371) on this repo's runtime (/api/copilotkit-components, :8570) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-standard-catalog",
+      "label": "Components and surfaces · Standard catalog",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/standard-catalog",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/standard-catalog (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), in frontend-genui/ (:4371) on this repo's runtime (/api/copilotkit-components, :8570) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-state-and-actions",
+      "label": "Components and surfaces · State and actions",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/state-and-actions",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/state-and-actions (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08): ProductCard renders with bound inCart; Add to cart runs addToCart into CartStore and the card shows \"in cart: 1\". Prompt is one card (the React prompt's three cards had no container in the page's catalog)."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-theming",
+      "label": "Components and surfaces · Theming",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/theming",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/theming (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), in frontend-genui/ (:4371) on this repo's runtime (/api/copilotkit-components, :8570) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-transports",
+      "label": "Components and surfaces · Transports",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/transports",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/transports (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), in frontend-genui/ (:4371) on this repo's runtime (/api/copilotkit-components, :8570) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-markdown-mode",
+      "label": "Components and surfaces · Markdown mode",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/markdown-mode",
+      "reachable": "sidebar",
+      "status": "✅",
+      "findings": [],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/markdown-mode (React sidebar) carries Angular tab code; built from that tab.",
+        "Local probe 2/2 pass (2026-12-08), in frontend-genui/ (:4371) on this repo's runtime (/api/copilotkit-components, :8570) and Claude agents."
+      ],
+      "probed": true,
+      "links": []
+    },
+    {
+      "id": "generative-ui-components-from-a2ui",
+      "label": "Components and surfaces · Adopt from A2UI",
+      "kind": "guide",
+      "group": "Generative UI",
+      "child": true,
+      "docPath": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/from-a2ui",
+      "reachable": "sidebar",
+      "status": "❌",
+      "findings": [
+        9
+      ],
+      "notes": [
+        "2026-12-08: owner's request: the React docs page https://docs.copilotkit.ai/claude-sdk-python/generative-ui/components/from-a2ui (React sidebar) carries Angular tab code; built from that tab.",
+        "Issue: both Angular catalogs use z, Airport and Arrow, never imported or defined on the page: as printed ng serve stops with TS2304; past the compiler the app throws \"ReferenceError: Airport is not defined\" and no chat loads (local probe 2/2 fail, 2026-12-08). FINDINGS.md #9."
+      ],
+      "probed": true,
+      "links": [],
+      "clip": null
+    },
+    {
       "id": "shared-state",
       "label": "Shared State",
       "kind": "guide",

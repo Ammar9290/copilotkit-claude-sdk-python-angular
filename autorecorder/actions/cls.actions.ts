@@ -280,3 +280,40 @@ export const runCustomAgUiAgentAction = stepsHandler('Write your own AG-UI agent
   { variant: 'backend-echo', prompt: 0 },
   { variant: 'backend-support', prompt: 1 },
 ]);
+
+/**
+ * Components and surfaces sub-pages (React-sidebar pages, Angular tab; added 2026-12-08). A
+ * render_ui turn can end with a surface and no prose, so each waits for the page's feature (the
+ * surface it renders) instead of for reply text. Selectors: frontend-genui/src/app/<sub>/.
+ */
+const surfaceStep = (name: string, selector: string, why: string) =>
+  stepsHandler(name, [
+    { label: name, prompt: 0, awaitReply: false, waitMs: 6000, expect: { selector, why, timeoutMs: 240000 }, focus: selector },
+  ]);
+
+export const runGenuiSurfacesAction = surfaceStep('Surfaces', '[data-testid="featured-section"] app-product-card', 'no ProductCard rendered in the featured target');
+export const runGenuiCatalogsAction = surfaceStep('Catalogs', 'copilot-chat app-product-card', 'no catalog ProductCard rendered in the chat');
+export const runGenuiStandardCatalogAction = surfaceStep('Standard catalog', 'copilot-chat app-card', 'no Card drawn by the MyCard override');
+export const runGenuiStateAndActionsAction = stepsHandler('State and actions', [
+  {
+    label: 'ProductCard',
+    prompt: 0,
+    awaitReply: false,
+    waitMs: 4000,
+    expect: { selector: '[data-testid="product-card"]', why: 'no ProductCard rendered', timeoutMs: 240000 },
+    // addToCart (registerGenerativeUIFunction) fills CartStore; bind.inCart reads it back into the card.
+    thenClicks: [{ selector: '[data-testid="product-card"] button:has-text("Add to cart")' }],
+  },
+  {
+    label: 'Cart updated',
+    expect: [
+      { selector: '[data-testid="cart"] p:has-text("×")', why: 'addToCart never reached CartStore', timeoutMs: 15000 },
+      { selector: '[data-testid="in-cart"]:has-text("in cart: 1")', why: 'bind.inCart did not follow the cart', timeoutMs: 15000 },
+    ],
+    focus: '[data-testid="product-card"]',
+  },
+]);
+export const runGenuiThemingAction = surfaceStep('Theming', 'copilot-chat .a2ui-surface button:has-text("Accept")', 'no themed Accept button rendered');
+export const runGenuiTransportsAction = surfaceStep('Transports', 'copilot-chat .a2ui-surface table', 'no standard-catalog table rendered');
+export const runGenuiMarkdownModeAction = surfaceStep('Markdown mode', 'copilot-chat input[type="range"]', 'no slider rendered from an a2ui fence');
+export const runGenuiFromA2uiAction = surfaceStep('Adopt from A2UI', 'copilot-chat .a2ui-surface', 'no surface rendered from the converted catalog');

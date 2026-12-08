@@ -195,6 +195,86 @@ export const NAV: NavGroup[] = [
         status: 'broken',
         statusNote: 'server.ts does not start in an Angular CLI app (ERR_PACKAGE_PATH_NOT_EXPORTED: @tanstack/ai is ESM-only), so the chat cannot connect; run as ESM, every run fails with "chat() needs a threadId" (FINDINGS.md #8).',
       },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/surfaces.
+        path: '/generative-ui-components-surfaces',
+        hasDemo: true,
+        title: 'Components · Surfaces',
+        docPath: '/claude-sdk-python/generative-ui/components/surfaces',
+        summary: 'FeaturedProducts (a `featured` target limited to ProductGrid/ProductCard, ProductRow as fallback), one recommendations-<id> target per product, sidebar-notes with autoScroll off, and the page\'s onError/errorFallback.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/catalogs.
+        path: '/generative-ui-components-catalogs',
+        hasDemo: true,
+        title: 'Components · Catalogs',
+        docPath: '/claude-sdk-python/generative-ui/components/catalogs',
+        summary: 'The page\'s acme/shop@1 catalog (ProductGrid with a children slot, ProductCard) given to provideGenerativeUI, plus its exportA2UICatalog JSON.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/standard-catalog.
+        path: '/generative-ui-components-standard-catalog',
+        hasDemo: true,
+        title: 'Components · Standard catalog',
+        docPath: '/claude-sdk-python/generative-ui/components/standard-catalog',
+        summary: 'standardUI with the page\'s MyCard override for Card (appUI), plus the chart/map/icons providers the page names.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/state-and-actions.
+        path: '/generative-ui-components-state-and-actions',
+        hasDemo: true,
+        title: 'Components · State and actions',
+        docPath: '/claude-sdk-python/generative-ui/components/state-and-actions',
+        summary: 'shopUI with state.cart + bind.inCart (connectGenerativeUIState), addToCart behind onAddToCart (registerGenerativeUIFunction), a writable CheckoutForm and an onChoose event.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/theming.
+        path: '/generative-ui-components-theming',
+        hasDemo: true,
+        title: 'Components · Theming',
+        docPath: '/claude-sdk-python/generative-ui/components/theming',
+        summary: 'provideGenerativeUI({ ui: standardUI, theme }) with the page\'s accent, font, radius and dark colors, and its dark-mode script.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/transports.
+        path: '/generative-ui-components-transports',
+        hasDemo: true,
+        title: 'Components · Transports',
+        docPath: '/claude-sdk-python/generative-ui/components/transports',
+        summary: 'Tool transport scoped with agentIds: one chat in agentIds, one not, on a runtime with generativeUI: true.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/markdown-mode.
+        path: '/generative-ui-components-markdown-mode',
+        hasDemo: true,
+        title: 'Components · Markdown mode',
+        docPath: '/claude-sdk-python/generative-ui/components/markdown-mode',
+        summary: 'provideGenerativeUI({ ui: standardUI, transport: "markdown" }): the agent writes ```a2ui fences, rendered in the chat.',
+        status: 'working',
+        statusNote: '',
+      },
+      {
+        // ADDED: 2026-12-08, owner's request (React-sidebar page, Angular tab); runs in frontend-genui/ at :4371/from-a2ui.
+        path: '/generative-ui-components-from-a2ui',
+        hasDemo: true,
+        title: 'Components · Adopt from A2UI',
+        docPath: '/claude-sdk-python/generative-ui/components/from-a2ui',
+        summary: 'The page\'s "After": provideGenerativeUI({ ui: appUI }) with the converted acme/flights@1 catalog.',
+        status: 'broken',
+        statusNote: 'The catalogs use z, Airport and Arrow, never imported or defined: TS2304, then ReferenceError: Airport is not defined; no chat (FINDINGS.md #9).',
+      },
     ],
   },
   {
