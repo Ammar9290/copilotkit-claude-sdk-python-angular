@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/angular/claude-sdk-python (Angular pages), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.91.0 (`@copilotkit/core` 1.91.0), `@ag-ui/client` 1.0.5 (pinned by the package.json overrides), `@angular/core` 22.3.2 · Python `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152, model `claude-sonnet-4-6` (Built-in Agent snippets: `openai:gpt-6-luna`) · Node 24.19.0, npm 11, Python 3.13.15 (uv) · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/angular` 0.7.0, `@copilotkit/runtime` 1.92.0 (`@copilotkit/core` 1.92.0), `@ag-ui/client` 1.0.5 (pinned by the package.json overrides), `@angular/core` 22.3.2 · Python `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152, model `claude-sonnet-4-6` (Built-in Agent snippets: `openai:gpt-6-luna`) · Node 24.19.0, npm 11, Python 3.13.15 (uv) · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/` (2026-11-19). CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `ng serve` and normal use of the page)
 
